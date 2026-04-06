@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Booking</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #0b1d2a, #06121c);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.form {
+  background: rgba(255,255,255,0.05);
+  padding: 35px;
+  border-radius: 20px;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+  width: 340px;
+  text-align: center;
+}
+
+.form h2 {
+  margin-bottom: 15px;
+}
+
+input, select, textarea {
+  display: block;
+  margin: 12px 0;
+  padding: 12px;
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.08);
+  color: white;
+  outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #FFD700;
+  box-shadow: 0 0 8px rgba(255,215,0,0.5);
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(45deg, #FFD700, #FFA500);
+  color: black;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+a { text-decoration: none; }
+
+#price {
+  margin: 10px 0;
+  color: #FFD700;
+}
+</style>
+</head>
+
+<body>
+
+<div class="form">
+  <h2>Book Your Room</h2>
+
+  <input type="text" placeholder="Your Name" required>
+  <input type="date" id="checkin">
+  <input type="date" id="checkout">
+
+  <select id="roomType" onchange="calculatePrice()">
+    <option value="5000">Deluxe Room</option>
+    <option value="8000">Suite</option>
+    <option value="12000">Luxury Room</option>
+  </select>
+
+  <input type="number" id="guests" placeholder="Guests" oninput="calculatePrice()">
+  <input type="number" id="rooms" placeholder="Number of Rooms" oninput="calculatePrice()">
+
+  <textarea placeholder="Special Requests"></textarea>
+
+  <p id="price">Total Price: ₹0</p>
+
+  <button onclick="confirmBooking()">Confirm Booking</button>
+</div>
+
+<script>
+function calculatePrice() {
+  let roomPrice = document.getElementById("roomType").value;
+  let rooms = document.getElementById("rooms").value || 1;
+  let total = roomPrice * rooms;
+  document.getElementById("price").innerText = "Total Price: ₹" + total;
+}
+
+function confirmBooking() {
+  window.location.href = "success.html";
+}
+</script>
+
+</body>
+</html>
